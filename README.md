@@ -1,4 +1,4 @@
-An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs, [Restart](#restart) to Firefox windows and [Debug Extension](#debug-extension) to extension context menus.
+An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs, [Restart](#restart) to Firefox windows, [Debug Extension](#debug-extension) to extension context menus and [Copy Save Path](#copy-save-path) to the downloads context menu.
 
 ## Kill Process
 Adds a *Kill Process* menu item below *Unload Tab* in the tab context menu. It kills the tab's content process in the same way as the kill button in `about:processes`, which ends a hung, stuck or thrashing content process.
@@ -35,6 +35,15 @@ The item is hidden for disabled extensions and when DevTools are disabled by pol
 | ------------------------------- | ------- | -------------------------------------------- |
 | `extensions.debugInContextMenu` | `true`  | Show the item in the extension context menus |
 
+## Copy Save Path
+Adds a *Copy Save Path* menu item below *Copy Download Link* in the context menu of the downloads panel, the Library window and `about:downloads`. It copies the local path of the downloaded file, where *Copy Download Link* copies the URL it was downloaded from. With several downloads selected in the Library window, the item reads *Copy Save Paths* and copies one path per line.
+
+The item is hidden when no selected download has a file.
+
+| Pref                                         | Default | Effect                                      |
+| -------------------------------------------- | ------- | ------------------------------------------- |
+| `browser.download.copySavePathInContextMenu` | `true`  | Show the item in the downloads context menu |
+
 ## Install
 The operator must have superuser access. Changes take effect after Firefox restarts.
 
@@ -55,6 +64,7 @@ sudo install -d -m 755 "$FFDIR/autoconfig"
 sudo install -m 644 autoconfig/restart.cfg "$FFDIR/autoconfig/restart.cfg"
 sudo install -m 644 autoconfig/kill-process.cfg "$FFDIR/autoconfig/kill-process.cfg"
 sudo install -m 644 autoconfig/debug-extension.cfg "$FFDIR/autoconfig/debug-extension.cfg"
+sudo install -m 644 autoconfig/copy-save-path.cfg "$FFDIR/autoconfig/copy-save-path.cfg"
 ```
 
 ## Uninstall
@@ -66,6 +76,7 @@ sudo rm "$FFDIR/autoconfig.cfg"
 sudo rm "$FFDIR/autoconfig/restart.cfg"
 sudo rm "$FFDIR/autoconfig/kill-process.cfg"
 sudo rm "$FFDIR/autoconfig/debug-extension.cfg"
+sudo rm "$FFDIR/autoconfig/copy-save-path.cfg"
 sudo rmdir "$FFDIR/autoconfig"
 ```
 
