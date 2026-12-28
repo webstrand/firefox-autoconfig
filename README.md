@@ -1,4 +1,4 @@
-An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs, [Restart](#restart) to Firefox windows, [Debug Extension](#debug-extension) to extension context menus and [Copy Save Path](#copy-save-path) to the downloads context menu.
+An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs, [Restart](#restart) to Firefox windows, [Debug Extension](#debug-extension) to extension context menus and [Copy Save Path](#copy-save-path) to the downloads context menu, and that keeps [URLs with a scheme out of the search engine](#urls-with-a-scheme-are-not-searched).
 
 ## Kill Process
 Adds a *Kill Process* menu item below *Unload Tab* in the tab context menu. It kills the tab's content process in the same way as the kill button in `about:processes`, which ends a hung, stuck or thrashing content process.
@@ -44,6 +44,15 @@ The item is hidden when no selected download has a file.
 | -------------------------------------------- | ------- | ------------------------------------------- |
 | `browser.download.copySavePathInContextMenu` | `true`  | Show the item in the downloads context menu |
 
+## URLs with a scheme are not searched
+Firefox submits URL bar input that it cannot parse as a URL to the default search engine, even when the input starts with a scheme, as with `https://example.com:99999`, whose port is out of range. With this script, input that starts with a scheme, a colon and at least one slash, as in `https://` or `https:/`, and that cannot be fixed up fails to load with Firefox's invalid-address error instead. All other input is searched as before, and the search bar is unaffected.
+
+`keyword.enabled` set to `false` also keeps such input out of the search engine, but disables searching from the URL bar altogether.
+
+| Pref                                  | Default | Effect                                                      |
+| ------------------------------------- | ------- | ----------------------------------------------------------- |
+| `browser.urlbar.searchExplicitScheme` | `false` | Search for unparseable input with a scheme, as Firefox does |
+
 ## Install
 The operator must have superuser access. Changes take effect after Firefox restarts.
 
@@ -65,6 +74,7 @@ sudo install -m 644 autoconfig/restart.cfg "$FFDIR/autoconfig/restart.cfg"
 sudo install -m 644 autoconfig/kill-process.cfg "$FFDIR/autoconfig/kill-process.cfg"
 sudo install -m 644 autoconfig/debug-extension.cfg "$FFDIR/autoconfig/debug-extension.cfg"
 sudo install -m 644 autoconfig/copy-save-path.cfg "$FFDIR/autoconfig/copy-save-path.cfg"
+sudo install -m 644 autoconfig/url-not-search.cfg "$FFDIR/autoconfig/url-not-search.cfg"
 ```
 
 ## Uninstall
@@ -77,6 +87,7 @@ sudo rm "$FFDIR/autoconfig/restart.cfg"
 sudo rm "$FFDIR/autoconfig/kill-process.cfg"
 sudo rm "$FFDIR/autoconfig/debug-extension.cfg"
 sudo rm "$FFDIR/autoconfig/copy-save-path.cfg"
+sudo rm "$FFDIR/autoconfig/url-not-search.cfg"
 sudo rmdir "$FFDIR/autoconfig"
 ```
 

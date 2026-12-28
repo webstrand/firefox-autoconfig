@@ -58,5 +58,6 @@ while IFS= read -r dir; do
 	install -m 644 autoconfig/kill-process.cfg "$dir/autoconfig/kill-process.cfg"
 	install -m 644 autoconfig/debug-extension.cfg "$dir/autoconfig/debug-extension.cfg"
 	install -m 644 autoconfig/copy-save-path.cfg "$dir/autoconfig/copy-save-path.cfg"
+	install -m 644 autoconfig/url-not-search.cfg "$dir/autoconfig/url-not-search.cfg"
 	echo "Installed into $dir"
 done <<< "$selected"
