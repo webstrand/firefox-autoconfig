@@ -1,4 +1,4 @@
-An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs, [Restart](#restart) to Firefox windows, [Debug Extension](#debug-extension) to extension context menus and [Copy Save Path](#copy-save-path) to the downloads context menu, and that keeps [URLs with a scheme out of the search engine](#urls-with-a-scheme-are-not-searched).
+An [AutoConfig](https://support.mozilla.org/kb/customizing-firefox-using-autoconfig) script that adds [Kill Process](#kill-process) to Firefox tabs, [Restart](#restart) to Firefox windows, [Debug Extension](#debug-extension) to extension context menus and [Copy Save Path](#copy-save-path) to the downloads context menu, that keeps [URLs with a scheme out of the search engine](#urls-with-a-scheme-are-not-searched), and that makes the save file picker [propose an unused name](#unused-save-names).
 
 ## Kill Process
 Adds a *Kill Process* menu item below *Unload Tab* in the tab context menu. It kills the tab's content process in the same way as the kill button in `about:processes`, which ends a hung, stuck or thrashing content process.
@@ -53,6 +53,15 @@ Firefox submits URL bar input that it cannot parse as a URL to the default searc
 | ------------------------------------- | ------- | ----------------------------------------------------------- |
 | `browser.urlbar.searchExplicitScheme` | `false` | Search for unparseable input with a scheme, as Firefox does |
 
+## Unused save names
+Firefox prefills the save file picker with the suggested name even when a file of that name exists in the directory the picker opens in, so accepting the picker's overwrite confirmation by mistake replaces that file. With this script, the picker proposes `name(1).ext` instead, or the first such name that no file has, as Firefox names downloads that it saves without asking. Double extensions such as `.tar.gz` stay together, as in `name(1).tar.gz`. The rename applies to every save picker, including those for downloads and for *Save Page As*.
+
+Only the directory that the picker opens in is checked. A name typed by the user, or a directory chosen in the picker, still gets the picker's own overwrite confirmation.
+
+| Pref                                    | Default | Effect                                           |
+| --------------------------------------- | ------- | ------------------------------------------------ |
+| `browser.download.saveDialogUniqueName` | `true`  | Propose an unused name in the picker's directory |
+
 ## Install
 The operator must have superuser access. Changes take effect after Firefox restarts.
 
@@ -75,6 +84,7 @@ sudo install -m 644 autoconfig/kill-process.cfg "$FFDIR/autoconfig/kill-process.
 sudo install -m 644 autoconfig/debug-extension.cfg "$FFDIR/autoconfig/debug-extension.cfg"
 sudo install -m 644 autoconfig/copy-save-path.cfg "$FFDIR/autoconfig/copy-save-path.cfg"
 sudo install -m 644 autoconfig/url-not-search.cfg "$FFDIR/autoconfig/url-not-search.cfg"
+sudo install -m 644 autoconfig/save-unique-name.cfg "$FFDIR/autoconfig/save-unique-name.cfg"
 ```
 
 ## Uninstall
@@ -88,6 +98,7 @@ sudo rm "$FFDIR/autoconfig/kill-process.cfg"
 sudo rm "$FFDIR/autoconfig/debug-extension.cfg"
 sudo rm "$FFDIR/autoconfig/copy-save-path.cfg"
 sudo rm "$FFDIR/autoconfig/url-not-search.cfg"
+sudo rm "$FFDIR/autoconfig/save-unique-name.cfg"
 sudo rmdir "$FFDIR/autoconfig"
 ```
 

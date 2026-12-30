@@ -59,5 +59,6 @@ while IFS= read -r dir; do
 	install -m 644 autoconfig/debug-extension.cfg "$dir/autoconfig/debug-extension.cfg"
 	install -m 644 autoconfig/copy-save-path.cfg "$dir/autoconfig/copy-save-path.cfg"
 	install -m 644 autoconfig/url-not-search.cfg "$dir/autoconfig/url-not-search.cfg"
+	install -m 644 autoconfig/save-unique-name.cfg "$dir/autoconfig/save-unique-name.cfg"
 	echo "Installed into $dir"
 done <<< "$selected"
